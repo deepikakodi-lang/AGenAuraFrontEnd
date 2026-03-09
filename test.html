@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SEMRUSH Style Navbar</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        /* Navbar Container */
+        .navbar {
+            background-color: #0b1220;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            height: 70px;
+        }
+
+        /* Left Section */
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .logo {
+            color: white;
+            font-size: 22px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 15px;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: white;
+        }
+
+        .dropdown::after {
+            content: " ▼";
+            font-size: 10px;
+        }
+
+        /* Right Section */
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .lang {
+            color: #cbd5e1;
+            cursor: pointer;
+        }
+
+        .login-btn {
+            color: white;
+            border: 1px solid #334155;
+            padding: 8px 16px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+
+        .login-btn:hover {
+            background-color: #1e293b;
+        }
+
+        .signup-btn {
+            background-color: #16a34a;
+            color: white;
+            padding: 9px 18px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .signup-btn:hover {
+            background-color: #15803d;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="navbar">
+
+        <!-- Left Side -->
+        <div class="nav-left">
+            <div class="logo">SEMRUSH</div>
+
+            <div class="nav-links">
+                <a href="#" class="dropdown">Products</a>
+                <a href="#">Pricing</a>
+                <a href="#" class="dropdown">Resources</a>
+                <a href="#" class="dropdown">Company</a>
+                <a href="#">App Center</a>
+                <a href="#">Enterprise ↗</a>
+            </div>
+        </div>
+
+        <!-- Right Side -->
+        <div class="nav-right">
+            <div class="lang">EN ▼</div>
+            <a href="#" class="login-btn">Log In</a>
+            <a href="#" class="signup-btn">Sign Up</a>
+        </div>
+
+    </div>
+
+</body>
+</html>

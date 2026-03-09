@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Upload & Query Portal</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            font-family: 'Work Sans', sans-serif;
+            background: linear-gradient(135deg, #04101D 0%, #0A1929 50%, #132842 100%);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .portal-container {
+            width: 800px;              /* Increased width */
+            min-height: 500px;         /* More vertical space */
+            background: rgba(10,25,41,0.98);
+            padding: 50px;             /* More inner spacing */
+            border-radius: 16px;
+            box-shadow: 0 25px 80px rgba(0,188,212,0.25);
+            transition: 0.3s ease;
+        }
+        /* Tabs */
+        .tabs {
+            display: flex;
+            margin-bottom: 25px;
+            border-bottom: 2px solid rgba(255,255,255,0.1);
+        }
+
+        .tab {
+            flex: 1;
+            text-align: center;
+            padding: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+
+        .tab.active {
+            color: #00BCD4;
+            border-bottom: 3px solid #00BCD4;
+        }
+
+        .tab:hover {
+            background: rgba(0,188,212,0.1);
+        }
+
+        /* Tab Content */
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        /* Upload Section */
+        input[type="file"] {
+            margin-top: 15px;
+            margin-bottom: 20px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: #00BCD4;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #2196F3;
+        }
+
+        /* Query Section */
+        textarea {
+            width: 100%;
+            height: 100px;
+            padding: 10px;
+            border-radius: 6px;
+            border: none;
+            margin-bottom: 15px;
+            resize: none;
+        }
+
+        .response-box {
+            background: rgba(255,255,255,0.05);
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 15px;
+            min-height: 60px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="portal-container">
+
+    <h2 style="color:#00BCD4; text-align:center;">AI Assistant Portal</h2>
+
+    <!-- Tabs -->
+    <div class="tabs">
+        <div class="tab active" onclick="switchTab('upload')">📄 Upload Document</div>
+        <div class="tab" onclick="switchTab('query')">💬 Ask Query</div>
+    </div>
+
+    <!-- Upload Tab -->
+    <div id="upload" class="tab-content active">
+        <h3>Upload Resume / Document</h3>
+        <input type="file" accept=".pdf,.doc,.docx">
+        <br>
+        <button onclick="uploadDoc()">Submit</button>
+        <div id="uploadMessage" class="response-box"></div>
+    </div>
+
+    <!-- Query Tab -->
+    <div id="query" class="tab-content">
+        <h3>Ask AI Assistant</h3>
+        <textarea id="userQuery" placeholder="Type your question here..."></textarea>
+        <button onclick="submitQuery()">Submit Query</button>
+        <div id="queryResponse" class="response-box"></div>
+    </div>
+
+</div>
+
+<script>
+    function switchTab(tabName) {
+
+        document.querySelectorAll(".tab").forEach(tab => {
+            tab.classList.remove("active");
+        });
+
+        document.querySelectorAll(".tab-content").forEach(content => {
+            content.classList.remove("active");
+        });
+
+        document.querySelector(`.tab[onclick="switchTab('${tabName}')"]`).classList.add("active");
+        document.getElementById(tabName).classList.add("active");
+    }
+
+    function uploadDoc() {
+        document.getElementById("uploadMessage").innerText =
+            "✅ Document uploaded successfully (Demo response)";
+    }
+
+    function submitQuery() {
+        const query = document.getElementById("userQuery").value;
+
+        if(query.trim() === ""){
+            document.getElementById("queryResponse").innerText = "⚠ Please enter a question.";
+            return;
+        }
+
+        document.getElementById("queryResponse").innerText =
+            "🤖 AI Response: This is a sample response for → " + query;
+    }
+</script>
+
+</body>
+</html>
